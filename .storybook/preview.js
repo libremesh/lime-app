@@ -50,9 +50,8 @@ function queryCacheFactory(queries = []) {
         ...customQueries,
     };
     const queryCache = new QueryClient({
-        defaultConfig: {
+        defaultOptions: {
             queries: {
-                initialStale: Infinity,
                 staleTime: Infinity,
                 refetchOnMount: false,
                 retry: 0,

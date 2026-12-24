@@ -4,7 +4,11 @@ import { Box } from "components/box";
 
 import { useBatHost, useBoardData } from "utils/queries";
 
-import { useInternetStatus, useNodeStatus } from "./rxQueries";
+import {
+    UNKNOWN_INTERNET_STATUS,
+    useInternetStatus,
+    useNodeStatus,
+} from "./rxQueries";
 
 function stripIface(hostIface) {
     return hostIface.split("_wlan")[0].replace("_", "-");
@@ -114,13 +118,14 @@ const MostActiveBox = ({ node, changeNode }) => {
 };
 
 const Page = ({}) => {
-    const { data: boardData, isLoading: loadingBoardData } = useBoardData();
+    const { data: boardData } = useBoardData();
 
-    const { data: nodeStatusData, isLoading } = useNodeStatus({});
-    const { data: internet } = useInternetStatus();
+    // There is no data when a request fails, but it's retried periodically
+    const { data: nodeStatusData } = useNodeStatus({});
+    const { data: internet = UNKNOWN_INTERNET_STATUS } = useInternetStatus();
 
-    function loading(option, nodeData) {
-        if (!option && !loadingBoardData) {
+    function loading(nodeData) {
+        if (nodeData && boardData) {
             return nodeStatus(nodeData);
         }
         return (
@@ -196,7 +201,7 @@ const Page = ({}) => {
 
     return (
         <div className="container container-padded">
-            {loading(isLoading, nodeStatusData)}
+            {loading(nodeStatusData)}
         </div>
     );
 };

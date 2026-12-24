@@ -4,7 +4,10 @@ import { Trans, defineMessage } from "@lingui/macro";
 import { useBoardData } from "utils/queries";
 import queryCache from "utils/queryCache";
 
-import { useInternetStatus } from "../../lime-plugin-rx/src/rxQueries";
+import {
+    UNKNOWN_INTERNET_STATUS,
+    useInternetStatus,
+} from "../../lime-plugin-rx/src/rxQueries";
 import MetricsBox from "./components/box";
 import { InternetStatus } from "./components/internetStatus";
 import { ShowPathButton } from "./components/showPathButton";
@@ -44,7 +47,7 @@ export const Metrics = () => {
     const { data: boardData } = useBoardData();
 
     const {
-        data: internet,
+        data: internet = UNKNOWN_INTERNET_STATUS,
         isLoading: isInternetLoading,
         refetch: getInternetStatus,
     } = useInternetStatus();
