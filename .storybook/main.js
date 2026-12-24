@@ -1,6 +1,6 @@
 const path = require("path");
-const clientConfig = require("preact-cli/lib/lib/webpack/webpack-client-config");
-const transformConfig = require("preact-cli/lib/lib/webpack/transform-config");
+const clientConfig = require("preact-cli/src/lib/webpack/webpack-client-config");
+const transformConfig = require("preact-cli/src/lib/webpack/transform-config");
 
 module.exports = {
     framework: "@storybook/preact",
@@ -65,6 +65,25 @@ module.exports = {
                 },
                 require.resolve("less-loader"),
             ],
+        });
+
+        // Webpack 4 can't parse the modern syntax shipped by react-leaflet
+        config.module.rules.push({
+            test: /\.js$/,
+            include: /node_modules[\\/](@react-leaflet|react-leaflet)[\\/]/,
+            use: {
+                loader: require.resolve("babel-loader"),
+                options: {
+                    babelrc: false,
+                    configFile: false,
+                    presets: [
+                        [
+                            require.resolve("@babel/preset-env"),
+                            { modules: false },
+                        ],
+                    ],
+                },
+            },
         });
 
         return config;
