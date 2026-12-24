@@ -23,7 +23,7 @@ export const UpgradeAvailableBanner = () => {
         <Match>
             {({ path }) =>
                 !["firmware", "releaseInfo"].includes(
-                    path.replace("/", "")
+                    path?.replace("/", "")
                 ) && (
                     <div
                         className="subheader-notification"

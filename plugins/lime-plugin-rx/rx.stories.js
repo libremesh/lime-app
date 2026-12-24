@@ -1,20 +1,12 @@
-import { action } from "@storybook/addon-actions";
+import Page from "./src/rxPage";
 
-import { Page } from "./src/rxPage";
+const internetStatus = {
+    IPv4: { working: true },
+    IPv6: { working: false },
+    DNS: { working: true },
+};
 
 const nodeData = {
-    internet: {
-        DNS: {
-            working: true,
-        },
-        IPv6: {
-            working: false,
-        },
-        status: "ok",
-        IPv4: {
-            working: true,
-        },
-    },
     ips: [
         {
             version: "4",
@@ -52,60 +44,40 @@ const newVersionAvailable = {
     version: "LibreRouter 1.5",
 };
 
-const actions = {
-    getNodeStatusTimer: action("getNodeStatusTimer"),
-    getNodeStatus: action("getNodeStatus"),
-    stopTimer: action("stopTimer"),
-    changeNode: action("changeNode"),
-};
+const withQueries = (node, queries = []) => ({
+    queries: [
+        [["lime-rx", "node-status"], node],
+        [["lime-rx", "internet-status"], internetStatus],
+        ...queries,
+    ],
+});
 
 export default {
     title: "Containers/Home Screen (Rx)",
     component: Page,
 };
 
-export const withData = (args) => <Page {...actions} {...args} />;
-withData.args = {
-    nodeData,
-    isLoading: false,
-    queries: [
-        [
-            ["bat-hosts", "get_bathost", "A8:40:41:1C:84:05", "wlan1-adhoc"],
-            { hostname: "ql-graciela", iface: "wlan2-adhoc" },
-        ],
+export const withData = () => <Page />;
+withData.args = withQueries(nodeData, [
+    [
+        ["bat-hosts", "get_bathost", "A8:40:41:1C:84:05", "wlan1-adhoc"],
+        { hostname: "ql-graciela", iface: "wlan2-adhoc" },
     ],
-};
+]);
 
-export const loadingNodeData = (args) => <Page {...actions} {...args} />;
-loadingNodeData.args = {
-    nodeData,
-    isLoading: true,
-};
+export const loadingNodeData = () => <Page />;
 
-export const newVersionIsAvailable = (args) => <Page {...actions} {...args} />;
-newVersionIsAvailable.args = {
-    nodeData,
-    isLoading: false,
-    queries: [[["eupgrade", "is_new_version_available"], newVersionAvailable]],
-};
+export const newVersionIsAvailable = () => <Page />;
+newVersionIsAvailable.args = withQueries(nodeData, [
+    [["eupgrade", "is_new_version_available"], newVersionAvailable],
+]);
 
-export const needToConfirmUpgrade = (args) => <Page {...actions} {...args} />;
-needToConfirmUpgrade.args = {
-    nodeData: { ...nodeData, uptime: "60\n" },
-    isLoading: false,
-    queries: [
-        [
-            ["lime-utils", "get_upgrade_info"],
-            {
-                suCounter: 300,
-            },
-        ],
-    ],
-};
+export const needToConfirmUpgrade = () => <Page />;
+needToConfirmUpgrade.args = withQueries({ ...nodeData, uptime: "60\n" }, [
+    [["lime-utils", "get_upgrade_info"], { suCounter: 300 }],
+]);
 
-export const changesNeedReboot = (args) => <Page {...actions} {...args} />;
-changesNeedReboot.args = {
-    nodeData: { ...nodeData, uptime: "60\n" },
-    isLoading: false,
-    queries: [["changes-need-reboot", true]],
-};
+export const changesNeedReboot = () => <Page />;
+changesNeedReboot.args = withQueries({ ...nodeData, uptime: "60\n" }, [
+    [["changes-need-reboot"], true],
+]);

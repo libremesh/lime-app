@@ -1,11 +1,13 @@
 import { Trans } from "@lingui/macro";
 import L, { LatLngExpression, icon } from "leaflet";
+import { Fragment } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { LayersControl, MapContainer, Marker, TileLayer } from "react-leaflet";
 
 import { Loading } from "components/loading";
 
 import {
+    UNKNOWN_LOCATION,
     useChangeLocation,
     useLoadLeaflet,
     useLocation,
@@ -55,15 +57,16 @@ export const LocatePage = () => {
         refetchOnWindowFocus: false,
     });
 
+    // There is no data when the node fails to report its location
     const {
-        data: nodeLocation,
+        data: nodeLocation = UNKNOWN_LOCATION,
         isLoading: isLoadingLocation,
         isFetched: locationLoaded,
     } = useLocation({
         enabled: assetsLoaded,
     });
 
-    const { data: nodesData } = useNodesandlinks({
+    const { data: nodesData = {} } = useNodesandlinks({
         enabled: locationLoaded,
     });
 
@@ -156,7 +159,7 @@ export const LocatePage = () => {
     }
 
     return (
-        <>
+        <Fragment>
             {(!isReady() || submitting) && (
                 <div id="loading-container" className={style.loadingContainer}>
                     <Loading />
@@ -232,7 +235,7 @@ export const LocatePage = () => {
                     </button>
                 </div>
             )}
-        </>
+        </Fragment>
     );
 };
 
