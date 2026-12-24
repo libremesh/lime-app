@@ -17,15 +17,17 @@ export interface INodeLocation {
     default: boolean;
 }
 
+export const UNKNOWN_LOCATION: INodeLocation = {
+    default: false,
+    location: {
+        lon: "FIXME",
+        lat: "FIXME",
+    },
+};
+
 export function useLocation(params) {
     return useQuery<INodeLocation>(["lime-location", "get"], getLocation, {
-        placeholderData: {
-            default: false,
-            location: {
-                lon: "FIXME",
-                lat: "FIXME",
-            },
-        },
+        placeholderData: UNKNOWN_LOCATION,
         ...params,
     });
 }
@@ -51,16 +53,13 @@ export function useChangeLocation(params) {
         onSuccess: (data: { lat: string; lon: string }) => {
             queryCache.setQueryData(
                 ["lime-location", "get"],
-                (oldData: INodeLocation) =>
-                    oldData
-                        ? {
-                              ...oldData,
-                              location: {
-                                  lat: data.lat,
-                                  lon: data.lon,
-                              },
-                          }
-                        : oldData
+                (oldData: INodeLocation) => ({
+                    ...(oldData ?? UNKNOWN_LOCATION),
+                    location: {
+                        lat: data.lat,
+                        lon: data.lon,
+                    },
+                })
             );
         },
         ...params,
