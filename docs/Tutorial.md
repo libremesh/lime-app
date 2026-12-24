@@ -522,6 +522,22 @@ Try it with:
 npm run create-plugin <newPluginName (camelCased)>
 ```
 
+### Simulated node
+
+If you don't have a LibreMesh router at hand, you can develop against a simulated node, which answers the requests of the LimeApp with fake data. Start it with:
+
+```bash
+npm run mock-node
+```
+
+And in another terminal, run the LimeApp using it as its backend:
+
+```bash
+NODE_HOST=127.0.0.1:8000 npm run dev
+```
+
+The simulated node has no shared password, so the protected pages open directly. Changes such as the notes or the location of the node are kept until you stop it. Not every request is simulated: the missing ones are answered with an error and logged in the terminal, and you can add them in `devTools/mockNode.js`. Before releasing a change, test it with a real node or with a [virtual one](https://github.com/libremesh/lime-packages/blob/master/TESTING.md#development-with-qemu-virtual-machine).
+
 ## Advanced topics
 ### Legacy code
 
