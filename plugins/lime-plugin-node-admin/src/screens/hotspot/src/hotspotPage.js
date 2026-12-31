@@ -10,16 +10,16 @@ import switchStyle from "components/switch";
 import ConfigPageLayout from "../../../layouts/configPageLayout";
 import {
     ConnectionToTheInternet,
-    ConnectionToThePhone,
+    ConnectionToTheNetwork,
 } from "./components/testBoxes";
-import { useHotspotData, useToggleHotspot } from "./hotspotQueries";
+import { BANDS, WifiNetworks } from "./components/wifiNetworks";
+import {
+    useHotspotClient,
+    useHotspotData,
+    useToggleHotspot,
+} from "./hotspotQueries";
 
-const HotspotPageForm = ({
-    hotspotData,
-    onSubmit,
-    isSubmitting,
-    waitingRadioReset,
-}) => {
+const HotspotPageForm = ({ hotspotData, onSubmit, isSubmitting }) => {
     const { enabled } = hotspotData;
     const { register, handleSubmit } = useForm({
         defaultValues: { enabled },
@@ -40,7 +40,7 @@ const HotspotPageForm = ({
             </form>
             <div className="d-flex">
                 <div className="ml-auto">
-                    {!isSubmitting && !waitingRadioReset && (
+                    {!isSubmitting && (
                         <button
                             // @ts-ignore
                             onClick={handleSubmit(onSubmit)}
@@ -49,7 +49,7 @@ const HotspotPageForm = ({
                             <Trans>Save</Trans>
                         </button>
                     )}
-                    {(isSubmitting || waitingRadioReset) && <Loading />}
+                    {isSubmitting && <Loading />}
                 </div>
             </div>
         </Fragment>
@@ -121,54 +121,122 @@ const SubmitError = ({ error }) => (
         {error && error === "radio has mesh ifaces" && (
             <span className="text-danger">
                 <Trans>
-                    Cannot use Radio 0, it's being used for mesh links
+                    Radio 0 is being used for mesh links. Search for the network
+                    below to choose which radio to use.
                 </Trans>
+            </span>
+        )}
+        {error && error === "invalid password" && (
+            <span className="text-danger">
+                <Trans>The password should have at least 8 characters</Trans>
             </span>
         )}
     </div>
 );
+
+const ConnectionFailed = () => (
+    <p className="text-danger">
+        <Trans>
+            The node could not connect to the network, so the previous
+            configuration was restored. Check the password and the signal.
+        </Trans>
+    </p>
+);
+
+const CurrentNetwork = ({ onDisconnect, isSubmitting }) => {
+    const { data: client } = useHotspotClient();
+    return (
+        <Fragment>
+            {client?.ssid && (
+                <div data-testid="current-network">
+                    <Trans>Network in use</Trans>
+                    <h4>{client.ssid}</h4>
+                    <div>
+                        {BANDS[client.band] || client.band} ({client.radio})
+                    </div>
+                </div>
+            )}
+            <div className="mt-1">
+                <ConnectionToTheNetwork />
+            </div>
+            <div className="mt-1">
+                <ConnectionToTheInternet />
+            </div>
+            <div className="d-flex mt-1">
+                <div className="ml-auto">
+                    {isSubmitting ? (
+                        <Loading />
+                    ) : (
+                        <button type="button" onClick={onDisconnect}>
+                            <Trans>Disconnect</Trans>
+                        </button>
+                    )}
+                </div>
+            </div>
+        </Fragment>
+    );
+};
+
 const HotspotPage_ = ({
     submitError,
     hotspotData,
     onSubmit,
+    onConnect,
+    onDisconnect,
     isSubmitting,
     waitingRadioReset,
-}) => (
-    <div className="d-flex flex-column container container-padded">
-        <p>
-            <Trans>
-                Share your mobile connection by connecting the node to a mobile
-                hotspost
-            </Trans>
-        </p>
-        <Collapsible
-            initCollapsed={true}
-            title={<Trans>Cellphone Instructions</Trans>}
-        >
-            <CellPhoneInstructions />
-        </Collapsible>
-        {submitError && <SubmitError error={submitError} />}
-        <div className="mt-1">
-            <HotspotPageForm
-                {...{ hotspotData, onSubmit, isSubmitting, waitingRadioReset }}
-            />
-        </div>
-        {waitingRadioReset && <WaitingRadioResetMessage />}
-        {hotspotData?.enabled && !waitingRadioReset && (
-            <div>
-                <div className="mt-1">
-                    <ConnectionToThePhone />
-                </div>
-                <div className="mt-1">
-                    <ConnectionToTheInternet />
-                </div>
+}) => {
+    if (waitingRadioReset) {
+        return (
+            <div className="d-flex flex-column container container-padded">
+                <Loading />
+                <WaitingRadioResetMessage />
             </div>
-        )}
-    </div>
-);
+        );
+    }
+    if (hotspotData?.enabled) {
+        return (
+            <div className="d-flex flex-column container container-padded">
+                <CurrentNetwork {...{ onDisconnect, isSubmitting }} />
+            </div>
+        );
+    }
+    return (
+        <div className="d-flex flex-column container container-padded">
+            <p>
+                <Trans>
+                    Get internet from a mobile hotspot or from another WiFi
+                    network, and share it with the mesh
+                </Trans>
+            </p>
+            {submitError && <SubmitError error={submitError} />}
+            {hotspotData?.error && !isSubmitting && <ConnectionFailed />}
+            <WifiNetworks onConnect={onConnect} isSubmitting={isSubmitting} />
+            <div className="mt-1">
+                <Collapsible
+                    initCollapsed={true}
+                    title={<Trans>Cellphone Instructions</Trans>}
+                >
+                    <CellPhoneInstructions />
+                </Collapsible>
+            </div>
+            <div className="mt-1">
+                <HotspotPageForm {...{ hotspotData, onSubmit, isSubmitting }} />
+            </div>
+        </div>
+    );
+};
 
 const HotspotPage = () => {
-    const { data: hotspotData, isLoading, refetch } = useHotspotData();
+    const {
+        data: hotspotData,
+        isLoading,
+        refetch,
+    } = useHotspotData({
+        // The node goes back to the previous config if it can not connect
+        refetchInterval: (data) =>
+            data?.enabled && data.connected === false ? 10000 : false,
+    });
     const {
         mutate: toggle,
         error: submitError,
@@ -187,7 +255,15 @@ const HotspotPage = () => {
     }, [waitingRadioReset, refetch]);
 
     function onSubmit({ enabled }) {
-        return toggle(enabled);
+        return toggle({ enabled });
+    }
+
+    function onDisconnect() {
+        return toggle({ enabled: false });
+    }
+
+    function onConnect(network) {
+        return toggle({ enabled: true, ...network });
     }
 
     return (
@@ -196,7 +272,7 @@ const HotspotPage = () => {
                 isLoading,
                 isSuccess,
                 isError,
-                title: <Trans>Connect to a Mobile Hotspot</Trans>,
+                title: <Trans>Internet over WiFi</Trans>,
             }}
         >
             <HotspotPage_
@@ -204,6 +280,8 @@ const HotspotPage = () => {
                     submitError,
                     hotspotData,
                     onSubmit,
+                    onConnect,
+                    onDisconnect,
                     isSubmitting,
                     waitingRadioReset,
                 }}

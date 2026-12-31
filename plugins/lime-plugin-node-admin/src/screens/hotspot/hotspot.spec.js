@@ -5,7 +5,7 @@ import waitForExpect from "wait-for-expect";
 import queryCache from "utils/queryCache";
 import { render } from "utils/test_utils";
 
-import { disable, enable, getStatus } from "./src/hotspotApi";
+import { disable, enable, getClient, getStatus } from "./src/hotspotApi";
 import Hotspot from "./src/hotspotPage";
 
 jest.mock("./src/hotspotApi");
@@ -21,6 +21,12 @@ describe("hotspot", () => {
     beforeEach(() => {
         enable.mockImplementation(async () => null);
         disable.mockImplementation(async () => null);
+        getClient.mockImplementation(async () => ({
+            ssid: "Ana's phone",
+            radio: "radio0",
+            band: "2g",
+            internet: false,
+        }));
         getStatus.mockImplementation(async () => ({
             enabled: false,
             connected: false,
@@ -39,7 +45,7 @@ describe("hotspot", () => {
         render(<Hotspot />);
         expect(
             await screen.findByText(
-                "Share your mobile connection by connecting the node to a mobile hotspost"
+                "Get internet from a mobile hotspot or from another WiFi network, and share it with the mesh"
             )
         ).toBeInTheDocument();
     });
@@ -110,28 +116,32 @@ describe("hotspot", () => {
         fireEvent.click(await findSubmitButton());
         expect(
             await screen.findByText(
-                "Cannot use Radio 0," + " it's being used for mesh links"
+                "Radio 0 is being used for mesh links. Search for the network below to choose which radio to use."
             )
         ).toBeInTheDocument();
     });
 
-    it("show a checked checkbox when enabled", async () => {
+    it("shows the network in use when enabled", async () => {
         getStatus.mockImplementation(async () => ({
             enabled: true,
-            connected: false,
+            connected: true,
+            signal: -50,
         }));
         render(<Hotspot />);
-        expect(await findConnectCheckbox()).toBeChecked();
+        expect(await screen.findByText("Ana's phone")).toBeInTheDocument();
+        expect(screen.getByText("2.4 GHz (radio0)")).toBeInTheDocument();
+        expect(screen.queryByText("Search networks")).toBeNull();
     });
 
-    it("calls disable endpoint when checkbox is disabled", async () => {
+    it("calls disable endpoint when clicking on disconnect", async () => {
         getStatus.mockImplementation(async () => ({
             enabled: true,
             connected: false,
         }));
         render(<Hotspot />);
-        fireEvent.click(await findConnectCheckbox());
-        fireEvent.click(await findSubmitButton());
+        fireEvent.click(
+            await screen.findByRole("button", { name: "Disconnect" })
+        );
         await waitForExpect(() => {
             expect(disable).toHaveBeenCalled();
         });
