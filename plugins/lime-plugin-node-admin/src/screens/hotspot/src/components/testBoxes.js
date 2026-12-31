@@ -2,9 +2,7 @@ import { Trans } from "@lingui/macro";
 
 import Loading from "components/loading";
 
-import { useCheckInternet } from "utils/queries";
-
-import { useHotspotData } from "../hotspotQueries";
+import { useHotspotClient, useHotspotData } from "../hotspotQueries";
 
 const TestBox = ({
     title,
@@ -44,11 +42,11 @@ const TestBox = ({
     );
 };
 
-export const ConnectionToThePhone = () => {
+export const ConnectionToTheNetwork = () => {
     const { data, isFetching, refetch } = useHotspotData();
     return (
         <TestBox
-            title={<Trans>Connection to the cellphone</Trans>}
+            title={<Trans>WiFi connection</Trans>}
             isFetching={isFetching}
             testPassed={data?.connected}
             onClick={refetch}
@@ -77,23 +75,23 @@ export const ConnectionToThePhone = () => {
 };
 
 export const ConnectionToTheInternet = () => {
-    const { data, isFetching, refetch } = useCheckInternet();
+    const { data, isFetching, refetch } = useHotspotClient();
     return (
         <TestBox
-            title={<Trans>Connection to the internet</Trans>}
+            title={<Trans>Internet through this network</Trans>}
             isFetching={isFetching}
-            testPassed={data?.connected}
+            testPassed={data?.internet}
             onClick={refetch}
             testId="hotspot-internet-test"
         >
-            {data?.connected === true && (
+            {data?.internet === true && (
                 <div className="d-flex">
                     <div>
                         <Trans>Connected</Trans>
                     </div>
                 </div>
             )}
-            {data?.connected === false && (
+            {data?.internet === false && (
                 <div className="d-flex">
                     <div>
                         <Trans>Not Connected</Trans>

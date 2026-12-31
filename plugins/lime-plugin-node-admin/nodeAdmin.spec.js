@@ -179,7 +179,7 @@ describe("nodeAdmin config for hotspot", () => {
     it("shows hotspot disabled when disabled", async () => {
         render(<Hotspot />);
         expect(
-            await screen.findByText("Connect to a Mobile Hotspot")
+            await screen.findByText("Internet over WiFi")
         ).toBeInTheDocument();
         expect(await screen.findByText("Disabled")).toBeInTheDocument();
     });
@@ -190,7 +190,7 @@ describe("nodeAdmin config for hotspot", () => {
         }));
         render(<Hotspot />);
         expect(
-            await screen.findByText("Connect to a Mobile Hotspot")
+            await screen.findByText("Internet over WiFi")
         ).toBeInTheDocument();
         expect(await screen.findByText("Enabled")).toBeInTheDocument();
     });

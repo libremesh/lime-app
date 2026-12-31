@@ -68,7 +68,7 @@ export const Hotspot = () => {
         // @ts-ignore
         <Config
             data-testid={"hotspot-config-item"}
-            title={<Trans>Connect to a Mobile Hotspot</Trans>}
+            title={<Trans>Internet over WiFi</Trans>}
             value={enabled ? <Trans>Enabled</Trans> : <Trans>Disabled</Trans>}
             onClick={() => route("/nodeadmin/hotspot")}
             isLoading={isLoading}

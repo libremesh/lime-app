@@ -1,17 +1,17 @@
 import "@testing-library/jest-dom";
 import { act, cleanup, fireEvent, screen } from "@testing-library/preact";
 
-import { checkInternet, getChangesNeedReboot, getSession } from "utils/api";
+import { getChangesNeedReboot, getSession } from "utils/api";
 import queryCache from "utils/queryCache";
 import { render } from "utils/test_utils";
 
-import { getStatus } from "../hotspotApi";
-import { ConnectionToTheInternet, ConnectionToThePhone } from "./testBoxes";
+import { getClient, getStatus } from "../hotspotApi";
+import { ConnectionToTheInternet, ConnectionToTheNetwork } from "./testBoxes";
 
 jest.mock("utils/api");
 jest.mock("../hotspotApi");
 
-describe("ConnectionToThePhone TestBox", () => {
+describe("ConnectionToTheNetwork TestBox", () => {
     beforeAll(() => {
         jest.useFakeTimers();
     });
@@ -37,15 +37,13 @@ describe("ConnectionToThePhone TestBox", () => {
     });
 
     it("has title id hotspot-phone-test", async () => {
-        render(<ConnectionToThePhone />);
+        render(<ConnectionToTheNetwork />);
         expect(screen.getByTestId("hotspot-phone-test")).toBeInTheDocument();
     });
 
     it("shows title", async () => {
-        render(<ConnectionToThePhone />);
-        expect(
-            await screen.findByText("Connection to the cellphone")
-        ).toBeInTheDocument();
+        render(<ConnectionToTheNetwork />);
+        expect(await screen.findByText("WiFi connection")).toBeInTheDocument();
     });
 
     it("shows connected and signal when the node is connected to the cellphone", async () => {
@@ -54,24 +52,24 @@ describe("ConnectionToThePhone TestBox", () => {
             connected: true,
             signal: -47,
         }));
-        render(<ConnectionToThePhone />);
+        render(<ConnectionToTheNetwork />);
         expect(await screen.findByText("Connected")).toBeInTheDocument();
         expect(await screen.findByText("-47")).toBeInTheDocument();
         expect(await screen.findByText("dBm")).toBeInTheDocument();
     });
 
     it("shows not connected when the node is not connected to the cellphone", async () => {
-        render(<ConnectionToThePhone />);
+        render(<ConnectionToTheNetwork />);
         expect(await screen.findByText("Not Connected")).toBeInTheDocument();
     });
 
     it("shows loading while fetching", async () => {
-        render(<ConnectionToThePhone />);
+        render(<ConnectionToTheNetwork />);
         expect(screen.getByLabelText("loading")).toBeInTheDocument();
     });
 
     it("refreshes on click", async () => {
-        render(<ConnectionToThePhone />);
+        render(<ConnectionToTheNetwork />);
         expect(await screen.findByText("Not Connected")).toBeInTheDocument();
         getStatus.mockImplementation(async () => ({
             enabled: true,
@@ -91,8 +89,8 @@ describe("ConnectionToTheInternet TestBox", () => {
         getSession.mockImplementation(async () => ({
             username: "root",
         }));
-        checkInternet.mockImplementation(async () => ({
-            connected: false,
+        getClient.mockImplementation(async () => ({
+            internet: false,
         }));
     });
 
@@ -109,12 +107,12 @@ describe("ConnectionToTheInternet TestBox", () => {
     it("shows title", async () => {
         render(<ConnectionToTheInternet />);
         expect(
-            await screen.findByText("Connection to the internet")
+            await screen.findByText("Internet through this network")
         ).toBeInTheDocument();
     });
 
     it("shows connected when the node is connected to the cellphone", async () => {
-        checkInternet.mockImplementation(async () => ({ connected: true }));
+        getClient.mockImplementation(async () => ({ internet: true }));
         render(<ConnectionToTheInternet />);
         expect(await screen.findByText("Connected")).toBeInTheDocument();
     });
@@ -132,7 +130,7 @@ describe("ConnectionToTheInternet TestBox", () => {
     it("refreshes on click", async () => {
         render(<ConnectionToTheInternet />);
         expect(await screen.findByText("Not Connected")).toBeInTheDocument();
-        checkInternet.mockImplementation(async () => ({ connected: true }));
+        getClient.mockImplementation(async () => ({ internet: true }));
         const elem = screen.getByTestId("hotspot-internet-test");
         fireEvent.click(elem);
         expect(await screen.findByText("Connected")).toBeInTheDocument();

@@ -107,6 +107,7 @@ msgstr ""
 #: plugins/lime-plugin-fbw/src/containers/FbwBanner.tsx:83
 #: plugins/lime-plugin-fbw/src/containers/NetworkForm.js:150
 #: plugins/lime-plugin-fbw/src/containers/scanPage/components/buttons.js:14
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:248
 #: src/components/banner/index.js:20
 msgid "Cancel"
 msgstr ""
@@ -124,10 +125,10 @@ msgid "Cannot load map, check your internet connection"
 msgstr ""
 
 #: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:123
-msgid "Cannot use Radio 0, it's being used for mesh links"
-msgstr "Cannot use Radio 0, it's being used for mesh links"
+#~ msgid "Cannot use Radio 0, it's being used for mesh links"
+#~ msgstr "Cannot use Radio 0, it's being used for mesh links"
 
-#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:146
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:218
 msgid "Cellphone Instructions"
 msgstr "Cellphone Instructions"
 
@@ -212,14 +213,20 @@ msgstr ""
 msgid "Congratulations"
 msgstr ""
 
-#: plugins/lime-plugin-node-admin/src/nodeAdminPage.js:71
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:255
+msgid "Connect"
+msgstr "Connect"
+
 #: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:37
-#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:199
 msgid "Connect to a Mobile Hotspot"
 msgstr "Connect to a Mobile Hotspot"
 
-#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:60
-#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:92
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:308
+msgid "Connect to another WiFi network"
+msgstr "Connect to another WiFi network"
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:58
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:90
 msgid "Connected"
 msgstr "Connected"
 
@@ -228,12 +235,16 @@ msgid "Connection attempt not yet started"
 msgstr "Connection attempt not yet started"
 
 #: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:51
-msgid "Connection to the cellphone"
-msgstr "Connection to the cellphone"
+#~ msgid "Connection to the cellphone"
+#~ msgstr "Connection to the cellphone"
 
 #: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:83
-msgid "Connection to the internet"
-msgstr "Connection to the internet"
+#~ msgid "Connection to the internet"
+#~ msgstr "Connection to the internet"
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:113
+msgid "Could not read the state of the radios"
+msgstr "Could not read the state of the radios"
 
 #: plugins/lime-plugin-pirania/src/components/createVoucherForm.tsx:134
 #: plugins/lime-plugin-pirania/src/screens/voucherList.js:122
@@ -291,6 +302,10 @@ msgstr ""
 #: plugins/lime-plugin-pirania/nodeAdmin/PortalConfigItem.tsx:20
 msgid "Disabled"
 msgstr ""
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:171
+msgid "Disconnect"
+msgstr "Disconnect"
 
 #: plugins/lime-plugin-firmware/src/upgradeAvailable.js:97
 #: src/components/banner/banner_with_options.js:24
@@ -387,6 +402,7 @@ msgid "Error retrieving associated list"
 msgstr "Error retrieving associated list"
 
 #: plugins/lime-plugin-fbw/src/containers/scanPage/ScanList.js:155
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:332
 msgid "Error scanning networks"
 msgstr "Error scanning networks"
 
@@ -451,6 +467,10 @@ msgstr ""
 msgid "Get an additional cell phone to the one you are currently using that has a mobile data connection"
 msgstr "Get an additional cell phone to the one you are currently using that has a mobile data connection"
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:207
+msgid "Get internet from a mobile hotspot or from another WiFi network, and share it with the mesh"
+msgstr "Get internet from a mobile hotspot or from another WiFi network, and share it with the mesh"
+
 #: src/containers/Menu/menu.js:48
 msgid "Go to Community View"
 msgstr "Go to Community View"
@@ -470,6 +490,10 @@ msgstr ""
 #: plugins/lime-plugin-ground-routing/src/groundRoutingPage.js:24
 msgid "Ground Routing configuration"
 msgstr ""
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:326
+msgid "Hidden network"
+msgstr "Hidden network"
 
 #: plugins/lime-plugin-remotesupport/src/consoleView.js:17
 msgid "Hide Console"
@@ -511,6 +535,15 @@ msgstr ""
 #: plugins/lime-plugin-rx/src/rxPage.js:149
 msgid "Internet connection"
 msgstr ""
+
+#: plugins/lime-plugin-node-admin/src/nodeAdminPage.js:71
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:275
+msgid "Internet over WiFi"
+msgstr "Internet over WiFi"
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:81
+msgid "Internet through this network"
+msgstr "Internet through this network"
 
 #: plugins/lime-plugin-pirania/src/screens/voucher.js:97
 msgid "Invalidate"
@@ -596,6 +629,10 @@ msgstr "Max. {length} characters"
 msgid "Measuring links"
 msgstr ""
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:33
+msgid "Mesh enabled, without neighbors"
+msgstr "Mesh enabled, without neighbors"
+
 #: plugins/lime-plugin-metrics/src/metricsMenu.js:9
 msgid "Metrics"
 msgstr ""
@@ -624,6 +661,18 @@ msgstr "Must select a valid hostname"
 msgid "Network Name: {ssid}"
 msgstr "Network Name: {ssid}"
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:152
+msgid "Network in use"
+msgstr "Network in use"
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:161
+msgid "Network name"
+msgstr "Network name"
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:337
+msgid "No networks found"
+msgstr "No networks found"
+
 #: plugins/lime-plugin-node-admin/src/nodeAdminPage.js:35
 msgid "No password"
 msgstr ""
@@ -648,10 +697,14 @@ msgstr ""
 msgid "Node Name"
 msgstr ""
 
-#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:71
-#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:99
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:69
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:97
 msgid "Not Connected"
 msgstr "Not Connected"
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:30
+msgid "Not used by the mesh"
+msgstr "Not used by the mesh"
 
 #: plugins/lime-plugin-notes/src/notesMenu.js:9
 msgid "Notes"
@@ -682,6 +735,11 @@ msgstr ""
 msgid "Only gateway"
 msgstr ""
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:186
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:274
+msgid "Open"
+msgstr "Open"
+
 #: plugins/lime-plugin-node-admin/src/nodeAdminPage.js:57
 #: plugins/lime-plugin-node-admin/src/screens/roamingAP.js:72
 msgid "Opens the \"{apSsid}\" AP in this node"
@@ -705,6 +763,7 @@ msgstr ""
 
 #: plugins/lime-plugin-fbw/src/containers/NetworkForm.js:104
 #: plugins/lime-plugin-network-admin/src/netAdminPage.js:49
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:213
 msgid "Password"
 msgstr ""
 
@@ -744,6 +803,14 @@ msgstr ""
 #: plugins/lime-plugin-fbw/src/containers/Setting.js:90
 msgid "Please wait {time} seconds"
 msgstr ""
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:123
+msgid "Radio 0 is being used for mesh links. Search for the network below to choose which radio to use."
+msgstr "Radio 0 is being used for mesh links. Search for the network below to choose which radio to use."
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:194
+msgid "Radio used to connect"
+msgstr "Radio used to connect"
 
 #: plugins/lime-plugin-align/src/alignPage.js:137
 msgid "Radio {radioNumber}"
@@ -821,6 +888,10 @@ msgstr ""
 msgid "Scanning for existing networks"
 msgstr ""
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:316
+msgid "Search again"
+msgstr "Search again"
+
 #: plugins/lime-plugin-pirania/src/screens/voucherList.js:60
 msgid "Search by"
 msgstr "Search by"
@@ -829,9 +900,17 @@ msgstr "Search by"
 msgid "Search network"
 msgstr "Search network"
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:318
+msgid "Search networks"
+msgstr "Search networks"
+
 #: plugins/lime-plugin-metrics/src/metricsPage.tsx:91
 msgid "Searching gateway"
 msgstr ""
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:172
+msgid "Security"
+msgstr "Security"
 
 #: plugins/lime-plugin-firmware/src/upgradeAvailable.js:34
 msgid "See More"
@@ -882,9 +961,9 @@ msgstr "Setup activation deadline"
 msgid "Share the following command with whoever you want to give them access to your node"
 msgstr ""
 
-#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:139
-msgid "Share your mobile connection by connecting the node to a mobile hotspost"
-msgstr "Share your mobile connection by connecting the node to a mobile hotspost"
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:157
+#~ msgid "Share your mobile connection by connecting the node to a mobile hotspost"
+#~ msgstr "Share your mobile connection by connecting the node to a mobile hotspost"
 
 #: plugins/lime-plugin-network-admin/src/netAdminMenu.js:9
 #: src/containers/SharedPasswordLogin/sharedPasswordLogin.tsx:48
@@ -945,10 +1024,19 @@ msgstr ""
 msgid "The hotspot couldn’t be found, please review the instructions above."
 msgstr "The hotspot couldn’t be found, please review the instructions above."
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:53
+msgid "The mesh of this radio will be turned off while the node is connected to this network, and turned on again when you disable the connection. The other radios and the mesh over cable are not changed."
+msgstr "The mesh of this radio will be turned off while the node is connected to this network, and turned on again when you disable the connection. The other radios and the mesh over cable are not changed."
+
 #: plugins/lime-plugin-node-admin/src/screens/hostname.js:70
 msgid "The name should have at least 3 characters"
 msgstr ""
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:139
+msgid "The node could not connect to the network, so the previous configuration was restored. Check the password and the signal."
+msgstr "The node could not connect to the network, so the previous configuration was restored. Check the password and the signal."
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/hotspotPage.js:131
 #: plugins/lime-plugin-node-admin/src/screens/password.js:60
 msgid "The password should have at least 8 characters"
 msgstr ""
@@ -966,6 +1054,10 @@ msgstr ""
 msgid "The radio needs to be restarted..."
 msgstr "The radio needs to be restarted..."
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:207
+msgid "The security of this network is not supported"
+msgstr "The security of this network is not supported"
+
 #: plugins/lime-plugin-firmware/src/upgradePage/upgradePage.js:240
 msgid "The selected image is not valid for the target device"
 msgstr ""
@@ -981,6 +1073,10 @@ msgstr ""
 #: plugins/lime-plugin-pirania/src/screens/voucherList.js:110
 msgid "There are no vouchers matching the current criteria"
 msgstr "There are no vouchers matching the current criteria"
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:70
+msgid "There are nodes connected by cable. They may be using this radio to reach the rest of the mesh."
+msgstr "There are nodes connected by cable. They may be using this radio to reach the rest of the mesh."
 
 #: plugins/lime-plugin-remotesupport/src/remoteSupportPage.js:132
 msgid "There's an active remote support session"
@@ -1010,6 +1106,10 @@ msgstr "This field is required"
 msgid "This node is the gateway"
 msgstr ""
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:62
+msgid "This radio has the only mesh links of this node. The node will be disconnected from the mesh."
+msgstr "This radio has the only mesh links of this node. The node will be disconnected from the mesh."
+
 #: plugins/lime-plugin-align/src/alignPage.js:119
 msgid "This radio is not associated with other nodes"
 msgstr ""
@@ -1037,6 +1137,10 @@ msgstr ""
 #: plugins/lime-plugin-firmware/src/upgradingPage/upgradingPage.js:12
 msgid "Try reloading the app"
 msgstr ""
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:242
+msgid "Turn off the mesh of this radio"
+msgstr "Turn off the mesh of this radio"
 
 #: plugins/lime-plugin-fbw/src/containers/scanPage/components/networkTile.js:100
 msgid "Unknown error"
@@ -1112,6 +1216,10 @@ msgstr "Wellcome Screen"
 msgid "When reloading the app you will be asked to confirm the upgrade, otherwise it will be reverted"
 msgstr ""
 
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/testBoxes.js:49
+msgid "WiFi connection"
+msgstr "WiFi connection"
+
 #: plugins/lime-plugin-node-admin/src/nodeAdminPage.js:34
 #: plugins/lime-plugin-node-admin/src/screens/password.js:45
 #: plugins/lime-plugin-node-admin/src/screens/password.js:105
@@ -1171,27 +1279,22 @@ msgstr ""
 msgid "Your node has no internet connection"
 msgstr "Your node has no internet connection"
 
-#: plugins/lime-plugin-locate/src/locateMap.tsx:207
 #: plugins/lime-plugin-locate/src/locatePage.tsx:225
 msgid "cancel"
 msgstr ""
 
-#: plugins/lime-plugin-locate/src/locateMap.tsx:193
 #: plugins/lime-plugin-locate/src/locatePage.tsx:211
 msgid "confirm location"
 msgstr ""
 
-#: plugins/lime-plugin-locate/src/locateMap.tsx:209
 #: plugins/lime-plugin-locate/src/locatePage.tsx:227
 msgid "edit location"
 msgstr ""
 
-#: plugins/lime-plugin-locate/src/locateMap.tsx:199
 #: plugins/lime-plugin-locate/src/locatePage.tsx:217
 msgid "hide community"
 msgstr ""
 
-#: plugins/lime-plugin-locate/src/locateMap.tsx:212
 #: plugins/lime-plugin-locate/src/locatePage.tsx:230
 msgid "locate my node"
 msgstr ""
@@ -1200,7 +1303,6 @@ msgstr ""
 msgid "more than a minute ago"
 msgstr ""
 
-#: plugins/lime-plugin-locate/src/locateMap.tsx:201
 #: plugins/lime-plugin-locate/src/locatePage.tsx:219
 msgid "show community"
 msgstr ""
@@ -1216,6 +1318,10 @@ msgstr ""
 #: plugins/lime-plugin-remotesupport/src/remoteSupportPage.js:136
 msgid "{0, plural, =0 {No one has joined yet.} one {One person has joined.} other {# people have joined.}}"
 msgstr ""
+
+#: plugins/lime-plugin-node-admin/src/screens/hotspot/src/components/wifiNetworks.js:36
+msgid "{0, plural, one {Mesh with # neighbor} other {Mesh with # neighbors}}"
+msgstr "{0, plural, one {Mesh with # neighbor} other {Mesh with # neighbors}}"
 
 #: plugins/lime-plugin-rx/src/rxPage.js:20
 msgid "{days, plural, one {# day} other {# days}}"
